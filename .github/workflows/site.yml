@@ -1,0 +1,44 @@
+# Checks the code, measures the yields, then publishes the site/ folder on GitHub Pages.
+# Every morning too, so that the figures stay fresh.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm test
+      - run: python3 -m unittest discover tests
+      - id: pages
+        uses: actions/configure-pages@v6
+      # A source that is down keeps the figures of the day before, read back from the site already online
+      - run: node measure.js
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
