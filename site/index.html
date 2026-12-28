@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trinacre: your SOL, TON and ETH staking, layer by layer</title>
+  <meta name="description" content="Every staking reward adds a layer to your pearl. Trinacre reads yours on Solana, TON and Ethereum, with no account and no keys.">
+  <meta name="theme-color" content="#2e1a36">
+  <meta property="og:title" content="Trinacre: your staking, layer by layer">
+  <meta property="og:description" content="Three pearls: SOL, TON and ETH. Every staking reward adds a layer to them.">
+  <meta property="og:image" content="https://loiccodex.github.io/trinacre/preview.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="rates.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="math.js">
+  <link rel="modulepreload" href="catalog.js">
+  <link rel="modulepreload" href="chains.js">
+  <link rel="modulepreload" href="language.js">
+  <link rel="modulepreload" href="scene.js">
+  <link rel="modulepreload" href="storage.js">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-chain="solana" data-view="pearl">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="brand" href="./" translate="no"><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M0 4Q17 16 34 4" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="6" cy="7.4" r="3.2"/><circle cx="17" cy="10" r="5.4"/><circle cx="28" cy="7.4" r="3.2"/></svg>Trinacre</a>
+    <nav id="views">
+      <button type="button" data-view="pearl"><span data-t>Pearl</span></button>
+      <button type="button" data-view="compare"><span data-t>Compare</span></button>
+      <button type="button" data-view="time"><span data-t>Over time</span></button>
+    </nav>
+    <div class="tools">
+      <button type="button" id="eye" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="m4 20 16-16"/></svg></button>
+      <button type="button" id="language" data-t="aria-label" aria-label="Switch to French"></button>
+      <button type="button" id="open-about" data-t="aria-label" aria-label="About">?</button>
+    </div>
+  </header>
+
+  <div id="labels"></div>
+
+  <main>
+    <section data-view="pearl">
+      <h1 id="chain"></h1>
+      <p id="figure" class="figure"></p>
+      <p id="meaning" class="meaning"></p>
+      <p id="message" class="message" role="status"></p>
+      <dl id="details" hidden></dl>
+      <form id="track" autocomplete="off" novalidate>
+        <p class="note" data-t>Every staking reward adds a layer to your pearl. Paste your address to see yours.</p>
+        <div class="field">
+          <input id="address" data-t="placeholder aria-label" placeholder="SOL, TON or ETH address" aria-label="Address" spellcheck="false" autocapitalize="off" maxlength="400">
+          <button type="submit" data-t>Track</button>
+        </div>
+        <p id="warning" class="warning" role="alert"></p>
+        <p class="small" data-t>Never paste a secret phrase. Your address stays in this browser.</p>
+      </form>
+      <ul id="addresses"></ul>
+    </section>
+
+    <section data-view="compare" hidden>
+      <h2 class="title"></h2>
+      <ol id="platforms"></ol>
+      <p id="compare-note" class="small"></p>
+    </section>
+
+    <section data-view="time" hidden>
+      <h2 class="title"></h2>
+      <p id="future" class="figure"></p>
+      <p id="future-meaning" class="meaning"></p>
+      <label for="years"><span data-t>Duration</span><output id="years-text" for="years"></output></label>
+      <input id="years" type="range" min="0" max="20" step="1" value="5">
+      <label for="amount"><span data-t>Amount staked</span><output id="amount-text" for="amount"></output></label>
+      <input id="amount" type="range" min="0" max="100" step="1" value="50">
+      <p id="time-note" class="small"></p>
+    </section>
+  </main>
+
+  <div id="caption">
+    <p id="cycle"></p>
+    <p id="layer" aria-live="polite"></p>
+    <div>
+      <button type="button" id="open-pearl"></button>
+      <button type="button" id="share" data-t>Share</button>
+    </div>
+  </div>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <button type="button" class="close" data-t="aria-label" aria-label="Close">×</button>
+    <h2 id="about-title" data-t>Three pearls, one idea</h2>
+    <p data-t>A pearl grows layer by layer. So does your staking: each reward is added to your stake and earns in turn. Trinacre reads those rewards on Solana, TON and Ethereum and draws them.</p>
+    <h3 data-t>Your address</h3>
+    <p id="privacy"></p>
+    <h3 data-t>The figures</h3>
+    <p id="freshness"></p>
+    <p id="solana-limit" data-t>For Solana, the servers open to websites soon forget the past: only the rewards that can still be read are shown, and they add up with each visit. Installed on your computer, Trinacre reads the last 30.</p>
+    <h3 data-t>The risks</h3>
+    <p data-t>The price can fall faster than staking pays. A staking token can also lose value if its platform has a problem. Nothing here is investment advice.</p>
+    <p><a href="https://github.com/LoicCodex/trinacre" data-t>Source code</a></p>
+  </dialog>
+</body>
+</html>
